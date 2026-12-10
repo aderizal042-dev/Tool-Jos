@@ -1,0 +1,3023 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>
+        TOOL JOS - Depo Kereta Padang
+    </title>
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Archivo+Black&display=swap"
+        rel="stylesheet"
+    >
+
+    <style>
+
+        /* ====================================================
+           1. DASAR
+        ==================================================== */
+        *
+        {
+            box-sizing: border-box;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+        }
+
+        body
+        {
+            margin: 0;
+            background: #f8f7f4;
+            color: #1c1917;
+            padding-bottom: 96px;
+            overflow-x: hidden;
+        }
+
+        .app
+        {
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+
+        /* ====================================================
+           2. SPLASH SCREEN
+        ==================================================== */
+        #splash
+        {
+            position: fixed;
+            inset: 0;
+            background: #fff;
+            z-index: 9999;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            color: #131313;
+            animation: sOut .5s ease 2s forwards;
+        }
+
+        @keyframes sOut
+        {
+            to
+            {
+                opacity: 0;
+                visibility: hidden;
+            }
+        }
+
+        #splash h1
+        {
+            font-family: 'Archivo Black', sans-serif;
+            font-size: 46px;
+            margin: 12px 0 0;
+        }
+
+        #splash h1 i
+        {
+            color: #ff6b00;
+            font-style: normal;
+        }
+
+        #splash p
+        {
+            font-size: 11px;
+            letter-spacing: 2px;
+            opacity: .6;
+            margin: 2px 0;
+        }
+
+        .logo-splash
+        {
+            width: 76px;
+            height: 76px;
+            background: #ff6b00;
+            border-radius: 18px 18px 18px 4px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 38px;
+            transform: rotate(-3deg);
+            animation: logoBounce 1.2s ease infinite;
+        }
+
+        @keyframes logoBounce
+        {
+            0%, 100%
+            {
+                transform: rotate(-3deg) scale(1);
+            }
+            50%
+            {
+                transform: rotate(-3deg) scale(1.08);
+            }
+        }
+
+        .bar
+        {
+            width: 160px;
+            height: 5px;
+            background: #eee;
+            border-radius: 20px;
+            overflow: hidden;
+            margin-top: 18px;
+        }
+
+        .bar div
+        {
+            height: 100%;
+            width: 0;
+            background: #ff6b00;
+            animation: ld 1.6s forwards;
+        }
+
+        @keyframes ld
+        {
+            to
+            {
+                width: 100%;
+            }
+        }
+
+        /* ====================================================
+           3. HEADER - BODAS + MAK ITAM
+        ==================================================== */
+        .header
+        {
+            background: #fff;
+            color: #1c1917;
+            padding: 18px 22px 16px;
+            position: relative;
+            border-bottom: 1px solid #eee;
+            overflow: hidden;
+        }
+
+        .header:before
+        {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, #ff6b00, #ffb347, #ff6b00);
+            background-size: 200% 100%;
+            animation: gerakGaris 3s linear infinite;
+        }
+
+        @keyframes gerakGaris
+        {
+            0%
+            {
+                background-position: 0% 0;
+            }
+            100%
+            {
+                background-position: 200% 0;
+            }
+        }
+
+        .header-inner
+        {
+            max-width: 1100px;
+            margin: 0 auto;
+            display: flex;
+            gap: 20px;
+            align-items: center;
+            position: relative;
+            z-index: 2;
+        }
+
+        .header-left
+        {
+            flex: 1;
+            min-width: 0;
+        }
+
+        .toprow
+        {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .logo
+        {
+            width: 48px;
+            height: 48px;
+            background: #ff6b00;
+            border-radius: 12px 12px 12px 3px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            flex-shrink: 0;
+            animation: logoGoyang 3s ease infinite;
+        }
+
+        @keyframes logoGoyang
+        {
+            0%, 100%
+            {
+                transform: rotate(-2deg);
+            }
+            50%
+            {
+                transform: rotate(2deg) scale(1.05);
+            }
+        }
+
+        .toprow b
+        {
+            font-size: 17px;
+            display: block;
+            line-height: 1.1;
+            color: #131313;
+        }
+
+        .toprow b i
+        {
+            color: #ff6b00;
+            font-style: normal;
+        }
+
+        .toprow span
+        {
+            font-size: 11px;
+            color: #78716c;
+        }
+
+        .pill
+        {
+            margin-left: auto;
+            background: #fff7ed;
+            border: 1px solid #ffedd5;
+            padding: 7px 12px;
+            border-radius: 20px;
+            font-size: 11px;
+            font-weight: 700;
+            white-space: nowrap;
+            cursor: pointer;
+            color: #9a3412;
+        }
+
+        .header p
+        {
+            font-size: 13px;
+            color: #78716c;
+            margin: 12px 0 0;
+            line-height: 1.6;
+            max-width: 420px;
+        }
+
+        .search
+        {
+            margin-top: 16px;
+            display: flex;
+            gap: 8px;
+            max-width: 520px;
+        }
+
+        .search input
+        {
+            flex: 1;
+            padding: 14px 16px;
+            border-radius: 13px;
+            border: 1px solid #e7e5e4;
+            background: #f8f7f4;
+            font-size: 14px;
+            outline: none;
+        }
+
+        .search input:focus
+        {
+            border-color: #ff6b00;
+            background: white;
+        }
+
+        .search button
+        {
+            padding: 0 22px;
+            border: none;
+            border-radius: 13px;
+            background: #ff6b00;
+            color: white;
+            font-weight: 800;
+            font-size: 13px;
+            cursor: pointer;
+            transition: .2s;
+        }
+
+        .search button:active
+        {
+            transform: scale(.95);
+        }
+
+        /* FOTO MAK ITAM + EFEK ZOOM */
+        .header-foto-wrap
+        {
+            position: relative;
+            flex-shrink: 0;
+            overflow: hidden;
+            border-radius: 18px;
+        }
+
+        .header-foto
+        {
+            width: 340px;
+            height: 200px;
+            object-fit: cover;
+            border: 1px solid #eee;
+            flex-shrink: 0;
+            background: #f5f5f4;
+            display: block;
+            animation: zoomMakItam 12s ease-in-out infinite alternate;
+        }
+
+        @keyframes zoomMakItam
+        {
+            from
+            {
+                transform: scale(1);
+            }
+            to
+            {
+                transform: scale(1.08);
+            }
+        }
+
+        .header-foto-wrap:after
+        {
+            content: "● MAK ITAM E10 60 • SAWAHLUNTO";
+            position: absolute;
+            bottom: 10px;
+            left: 10px;
+            background: white;
+            color: #16a34a;
+            font-size: 10px;
+            font-weight: 800;
+            padding: 6px 10px;
+            border-radius: 20px;
+            box-shadow: 0 2px 8px rgba(0,0,0,.15);
+        }
+
+        .header-banner-hp
+        {
+            display: none;
+            margin: 14px auto 0;
+            max-width: 1100px;
+            position: relative;
+            z-index: 2;
+            padding: 0 22px;
+            overflow: hidden;
+            border-radius: 16px;
+        }
+
+        .header-banner-hp img
+        {
+            width: 100%;
+            height: 180px;
+            object-fit: cover;
+            border-radius: 16px;
+            border: 1px solid #eee;
+            display: block;
+            background: #f5f5f4;
+            animation: zoomMakItam 12s ease-in-out infinite alternate;
+        }
+
+        .header-banner-hp span
+        {
+            position: absolute;
+            bottom: 10px;
+            left: 32px;
+            background: white;
+            color: #16a34a;
+            font-size: 10px;
+            font-weight: 800;
+            padding: 6px 10px;
+            border-radius: 20px;
+        }
+
+        @media(max-width:800px)
+        {
+            .header-foto-wrap
+            {
+                display: none;
+            }
+
+            .header-banner-hp
+            {
+                display: block;
+            }
+        }
+
+        /* ====================================================
+           4. WRAP & JUDUL
+        ==================================================== */
+        .wrap
+        {
+            padding: 16px;
+        }
+
+        .judul
+        {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin: 20px 2px 12px;
+        }
+
+        .judul b
+        {
+            font-size: 15px;
+        }
+
+        .judul span
+        {
+            font-size: 12px;
+            color: #ea580c;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        /* ====================================================
+           5. KARTU MENU CEPAT
+        ==================================================== */
+        .kartu-gede
+        {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 14px;
+        }
+
+        @media(min-width:800px)
+        {
+            .kartu-gede
+            {
+                grid-template-columns: repeat(4,1fr);
+            }
+        }
+
+        .kg
+        {
+            background: white;
+            border-radius: 18px;
+            padding: 18px;
+            box-shadow: 0 2px 10px rgba(0,0,0,.05);
+            cursor: pointer;
+            position: relative;
+            border: 1px solid #eee;
+            min-height: 150px;
+            transition: .25s;
+        }
+
+        .kg:active
+        {
+            transform: scale(.97);
+        }
+
+        .kg:hover
+        {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 22px rgba(0,0,0,.08);
+        }
+
+        .kg:before
+        {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: #ff6b00;
+            border-radius: 18px 18px 0 0;
+        }
+
+        .kg.biru:before
+        {
+            background: #131313;
+        }
+
+        .kg .ic
+        {
+            width: 48px;
+            height: 48px;
+            border-radius: 13px;
+            background: #fff7ed;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            margin-bottom: 12px;
+            transition: .25s;
+        }
+
+        .kg:hover .ic
+        {
+            transform: rotate(-8deg) scale(1.1);
+        }
+
+        .kg.biru .ic
+        {
+            background: #f5f5f4;
+        }
+
+        .kg b
+        {
+            font-size: 15px;
+            display: block;
+            line-height: 1.2;
+        }
+
+        .kg small
+        {
+            font-size: 12px;
+            color: #78716c;
+            display: block;
+            margin-top: 6px;
+            line-height: 1.5;
+        }
+
+        .kg .angka
+        {
+            position: absolute;
+            top: 14px;
+            right: 12px;
+            background: #131313;
+            color: white;
+            font-size: 11px;
+            font-weight: 800;
+            padding: 5px 9px;
+            border-radius: 20px;
+        }
+
+        .kg .angka.o
+        {
+            background: #ff6b00;
+        }
+
+        /* ====================================================
+           6. GERAKAN PINDAH HALAMAN - SWIPE
+        ==================================================== */
+        .page
+        {
+            display: none;
+        }
+
+        .page.active
+        {
+            display: block;
+            animation: pageSwipe .5s cubic-bezier(.2,.9,.3,1);
+        }
+
+        @keyframes pageSwipe
+        {
+            from
+            {
+                opacity: 0;
+                transform: translateX(40px) scale(.98);
+            }
+            to
+            {
+                opacity: 1;
+                transform: translateX(0) scale(1);
+            }
+        }
+
+        .page.keluar
+        {
+            animation: pageKeluar .3s ease;
+        }
+
+        @keyframes pageKeluar
+        {
+            from
+            {
+                opacity: 1;
+                transform: translateX(0);
+            }
+            to
+            {
+                opacity: 0;
+                transform: translateX(-30px);
+            }
+        }
+
+        /* ====================================================
+           7. STRIP ABSENSI
+        ==================================================== */
+        .strip
+        {
+            background: #131313;
+            color: white;
+            border-radius: 16px;
+            padding: 16px 18px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-top: 16px;
+        }
+
+        .strip .dot
+        {
+            width: 11px;
+            height: 11px;
+            background: #22c55e;
+            border-radius: 50%;
+            flex-shrink: 0;
+            box-shadow: 0 0 0 5px rgba(34,197,94,.2);
+            animation: kedip 1.6s ease infinite;
+        }
+
+        @keyframes kedip
+        {
+            0%, 100%
+            {
+                box-shadow: 0 0 0 5px rgba(34,197,94,.2);
+            }
+            50%
+            {
+                box-shadow: 0 0 0 8px rgba(34,197,94,.08);
+            }
+        }
+
+        .strip b
+        {
+            font-size: 14px;
+            display: block;
+        }
+
+        .strip span
+        {
+            font-size: 12px;
+            color: #a8a29e;
+        }
+
+        .strip button
+        {
+            margin-left: auto;
+            background: #ff6b00;
+            color: white;
+            border: none;
+            padding: 10px 16px;
+            border-radius: 11px;
+            font-weight: 700;
+            font-size: 12px;
+            white-space: nowrap;
+            cursor: pointer;
+        }
+
+        /* ====================================================
+           8. GRID & STATISTIK
+        ==================================================== */
+        .grid2
+        {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 14px;
+        }
+
+        @media(min-width:800px)
+        {
+            .grid2
+            {
+                grid-template-columns: 1.2fr .8fr;
+            }
+        }
+
+        .stat-box
+        {
+            background: white;
+            border-radius: 18px;
+            padding: 18px;
+            border: 1px solid #eee;
+        }
+
+        .stat-row
+        {
+            display: flex;
+            justify-content: space-between;
+            font-size: 13px;
+            margin-bottom: 8px;
+            align-items: center;
+        }
+
+        .stat-row b
+        {
+            font-size: 15px;
+        }
+
+        .bar-bg
+        {
+            height: 12px;
+            background: #eee;
+            border-radius: 20px;
+            overflow: hidden;
+            display: flex;
+            margin-top: 10px;
+        }
+
+        .bar-bg div
+        {
+            height: 100%;
+            transition: width .8s ease;
+        }
+
+        /* ====================================================
+           9. CHIP & LIST ALAT
+        ==================================================== */
+        .chip-scroll
+        {
+            display: flex;
+            gap: 8px;
+            overflow: auto;
+            padding-bottom: 4px;
+        }
+
+        .chip
+        {
+            white-space: nowrap;
+            padding: 10px 16px;
+            border-radius: 20px;
+            border: 1px solid #e7e5e4;
+            background: white;
+            font-size: 12px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: .2s;
+        }
+
+        .chip:active
+        {
+            transform: scale(.95);
+        }
+
+        .chip.active
+        {
+            background: #131313;
+            color: white;
+            border-color: #131313;
+        }
+
+        .card
+        {
+            background: white;
+            border-radius: 16px;
+            padding: 14px;
+            margin-bottom: 12px;
+            display: flex;
+            gap: 14px;
+            box-shadow: 0 2px 8px rgba(0,0,0,.05);
+            border: 1px solid #eee;
+            animation: pageSwipe .4s ease;
+        }
+
+        .card img
+        {
+            width: 76px;
+            height: 76px;
+            object-fit: cover;
+            border-radius: 12px;
+            background: #f5f5f4;
+            flex-shrink: 0;
+        }
+
+        .info
+        {
+            flex: 1;
+            min-width: 0;
+        }
+
+        .info b
+        {
+            font-size: 14px;
+            display: block;
+        }
+
+        .info small
+        {
+            color: #a8a29e;
+            font-size: 12px;
+        }
+
+        .status
+        {
+            display: inline-block;
+            font-size: 10px;
+            font-weight: 800;
+            padding: 4px 9px;
+            border-radius: 20px;
+            margin-top: 5px;
+        }
+
+        .st-ada
+        {
+            background: #dcfce7;
+            color: #166534;
+        }
+
+        .st-pinjam
+        {
+            background: #ffedd5;
+            color: #9a3412;
+        }
+
+        .st-rusak
+        {
+            background: #fee2e2;
+            color: #991b1b;
+        }
+
+        .btns
+        {
+            margin-top: 10px;
+            display: flex;
+            gap: 6px;
+            flex-wrap: wrap;
+        }
+
+        .btns button
+        {
+            padding: 8px 12px;
+            border-radius: 9px;
+            border: none;
+            font-size: 11px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: .15s;
+        }
+
+        .btns button:active
+        {
+            transform: scale(.93);
+        }
+
+        .list-box
+        {
+            background: white;
+            border-radius: 16px;
+            padding: 8px 14px;
+            border: 1px solid #eee;
+        }
+
+        .warn
+        {
+            background: #fef2f2;
+            border: 1px solid #fecaca;
+            color: #991b1b;
+            padding: 12px 14px;
+            border-radius: 12px;
+            font-size: 12px;
+            margin: 12px 0;
+            display: none;
+            animation: pageSwipe .4s ease;
+        }
+
+        /* ====================================================
+           10. BOTTOM NAV + ANIMASI MENTAL
+        ==================================================== */
+        .bottom
+        {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: white;
+            display: flex;
+            justify-content: center;
+            gap: 8px;
+            padding: 10px 6px 16px;
+            box-shadow: 0 -3px 14px rgba(0,0,0,.08);
+            z-index: 50;
+        }
+
+        .bottom-inner
+        {
+            max-width: 600px;
+            width: 100%;
+            display: flex;
+            justify-content: space-around;
+        }
+
+        .bottom button
+        {
+            border: none;
+            background: none;
+            cursor: pointer;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 2px;
+            font-size: 11px;
+            font-weight: 600;
+            color: #a8a29e;
+            transition: .2s;
+            position: relative;
+        }
+
+        .bottom button.active
+        {
+            color: #131313;
+        }
+
+        .bottom button.active span
+        {
+            animation: mental .5s ease;
+        }
+
+        @keyframes mental
+        {
+            0%
+            {
+                transform: translateY(0) scale(1);
+            }
+            40%
+            {
+                transform: translateY(-9px) scale(1.3) rotate(-6deg);
+            }
+            100%
+            {
+                transform: translateY(0) scale(1);
+            }
+        }
+
+        .bottom button.active:after
+        {
+            content: "";
+            width: 22px;
+            height: 4px;
+            background: #ff6b00;
+            border-radius: 10px;
+            position: absolute;
+            bottom: -6px;
+            animation: pageSwipe .3s ease;
+        }
+
+        .bottom button span
+        {
+            font-size: 21px;
+        }
+
+        /* ====================================================
+           11. MODAL
+        ==================================================== */
+        .modal
+        {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(0,0,0,.55);
+            align-items: flex-end;
+            justify-content: center;
+            z-index: 99;
+        }
+
+        .modal.open
+        {
+            display: flex;
+        }
+
+        .modal.open .modal-box
+        {
+            animation: modalNaek .35s ease;
+        }
+
+        @keyframes modalNaek
+        {
+            from
+            {
+                transform: translateY(60px);
+                opacity: 0;
+            }
+            to
+            {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+
+        .modal-box
+        {
+            background: white;
+            width: 100%;
+            max-width: 480px;
+            border-radius: 20px 20px 0 0;
+            padding: 20px 18px 26px;
+            max-height: 88vh;
+            overflow: auto;
+        }
+
+        .modal-box h3
+        {
+            margin: 0 0 12px;
+            font-size: 17px;
+        }
+
+        .modal-box input,
+        .modal-box textarea,
+        .modal-box select
+        {
+            width: 100%;
+            padding: 12px;
+            margin-bottom: 10px;
+            border: 1px solid #e7e5e4;
+            border-radius: 12px;
+            font-size: 14px;
+        }
+
+        .modal-actions
+        {
+            display: flex;
+            gap: 8px;
+            justify-content: flex-end;
+        }
+
+        .modal-actions button
+        {
+            padding: 10px 16px;
+            border-radius: 10px;
+            border: none;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        .foto-preview
+        {
+            width: 100%;
+            height: 140px;
+            object-fit: cover;
+            border-radius: 12px;
+            display: none;
+            margin-bottom: 10px;
+        }
+
+        .foto-label
+        {
+            display: block;
+            text-align: center;
+            background: #fff7ed;
+            color: #c2410c;
+            padding: 12px;
+            border-radius: 12px;
+            font-weight: 700;
+            font-size: 13px;
+            margin-bottom: 10px;
+            cursor: pointer;
+        }
+
+        .menu-big
+        {
+            background: white;
+            border-radius: 16px;
+            padding: 16px;
+            margin-bottom: 12px;
+            border: 1px solid #eee;
+        }
+
+        .menu-big h4
+        {
+            margin: 0 0 4px;
+            font-size: 14px;
+        }
+
+        .menu-big p
+        {
+            margin: 0 0 10px;
+            font-size: 12px;
+            color: #78716c;
+        }
+
+        .menu-big button
+        {
+            width: 100%;
+            padding: 11px;
+            border: none;
+            border-radius: 12px;
+            font-weight: 700;
+            color: white;
+            cursor: pointer;
+        }
+
+        .fab
+        {
+            position: fixed;
+            bottom: 92px;
+            right: 16px;
+            width: 52px;
+            height: 52px;
+            border-radius: 16px;
+            background: #ff6b00;
+            color: white;
+            border: none;
+            font-size: 26px;
+            box-shadow: 0 6px 16px rgba(255,107,0,.4);
+            z-index: 40;
+            cursor: pointer;
+            display: none;
+            animation: mental 2s ease infinite;
+        }
+
+    </style>
+</head>
+<body>
+
+    <!-- ================= SPLASH ================= -->
+    <div id="splash">
+        <div class="logo-splash">
+            🔧
+        </div>
+        <h1>
+            TOOL<i>JOS</i>
+        </h1>
+        <p>
+            JAGOAN OPERASIONAL SARANA
+        </p>
+        <p>
+            MAK ITAM • DIVRE 2 PADANG
+        </p>
+        <div class="bar">
+            <div></div>
+        </div>
+    </div>
+
+    <!-- ================= HEADER ================= -->
+    <div class="header">
+        <div class="header-inner">
+
+            <div class="header-left">
+
+                <div class="toprow">
+                    <div class="logo">
+                        🔧
+                    </div>
+                    <div>
+                        <b>
+                            TOOL <i>JOS</i>
+                        </b>
+                        <span id="namaHeader">
+                            Halo, Toolman • Jagoan Operasional Sarana
+                        </span>
+                    </div>
+                    <div
+                        class="pill"
+                        onclick="pindahHalaman('alat')"
+                    >
+                        🔔
+                        <span id="notifDot">
+                            0
+                        </span>
+                        Notif
+                    </div>
+                </div>
+
+                <p>
+                    Pinjam, lacak, kembalikan.
+                    Semua tercatat otomatis,
+                    tidak ada lagi alat hilang
+                    atau lupa siapa yang meminjam.
+                </p>
+
+                <div class="search">
+                    <input
+                        id="searchInput"
+                        placeholder="Cari: Impact, Kunci, Dongkrak..."
+                        oninput="cariDariHeader()"
+                    >
+                    <button onclick="pindahHalaman('alat')">
+                        CARI
+                    </button>
+                </div>
+
+            </div>
+
+            <!-- FOTO MAK ITAM - LAPTOP -->
+            <div class="header-foto-wrap">
+                <img
+                    class="header-foto"
+                    src="https://www.bindo.id/wp-content/uploads/2025/10/1000350617-57929f8c.jpg"
+                    alt="Mak Itam E10 60 Sawahlunto"
+                    onerror="this.onerror=null;this.src='https://koransulindo.com/wp-content/uploads/2021/08/Mak-Itam-DKA_E10_E_10_60_D-wikipedia-1024x768.jpg'"
+                >
+            </div>
+
+        </div>
+
+        <!-- FOTO MAK ITAM - HP -->
+        <div class="header-banner-hp">
+            <img
+                src="https://www.bindo.id/wp-content/uploads/2025/10/1000350617-57929f8c.jpg"
+                alt="Mak Itam E10 60 Sawahlunto"
+                onerror="this.onerror=null;this.src='https://koransulindo.com/wp-content/uploads/2021/08/Mak-Itam-DKA_E10_E_10_60_D-wikipedia-1024x768.jpg'"
+            >
+            <span>
+                ● MAK ITAM E10 60 • SAWAHLUNTO
+            </span>
+        </div>
+
+    </div>
+
+    <!-- ================= KONTEN UTAMA ================= -->
+    <div class="app">
+        <div class="wrap">
+
+            <!-- ========== PAGE HOME ========== -->
+            <div id="page-home" class="page active">
+
+                <div id="warnBox" class="warn"></div>
+
+                <div class="judul">
+                    <b>
+                        Menu Cepat
+                    </b>
+                    <span onclick="pindahHalaman('menu')">
+                        Semua Menu ›
+                    </span>
+                </div>
+
+                <div class="kartu-gede">
+
+                    <!-- Kartu 1 : Presensi -->
+                    <div
+                        class="kg"
+                        onclick="bukaModalAbsensi()"
+                    >
+                        <span
+                            class="angka"
+                            id="presensiSub"
+                        >
+                            ABSEN
+                        </span>
+                        <div class="ic">
+                            🕐
+                        </div>
+                        <b>
+                            Presensi Jaga
+                        </b>
+                        <small>
+                            Absen masuk shift pagi.
+                            <br>
+                            Senin - Sabtu, Minggu libur.
+                        </small>
+                    </div>
+
+                    <!-- Kartu 2 : Pinjam Alat -->
+                    <div
+                        class="kg biru"
+                        onclick="pindahHalaman('alat')"
+                    >
+                        <span
+                            class="angka o"
+                            id="angkaPinjam"
+                        >
+                            0 Dipinjam
+                        </span>
+                        <div class="ic">
+                            🧰
+                        </div>
+                        <b>
+                            Pinjam Alat
+                        </b>
+                        <small>
+                            Lihat stok real-time,
+                            <br>
+                            pinjam & kembalikan.
+                        </small>
+                    </div>
+
+                    <!-- Kartu 3 : Serah Terima -->
+                    <div
+                        class="kg biru"
+                        onclick="bukaModalSerahTerima()"
+                    >
+                        <div class="ic">
+                            🔄
+                        </div>
+                        <b>
+                            Serah Terima
+                        </b>
+                        <small>
+                            Pesan antar shift,
+                            <br>
+                            info tidak terputus.
+                        </small>
+                    </div>
+
+                    <!-- Kartu 4 : Laporan -->
+                    <div
+                        class="kg"
+                        onclick="exportLaporan()"
+                    >
+                        <div class="ic">
+                            📊
+                        </div>
+                        <b>
+                            Laporan
+                        </b>
+                        <small>
+                            Rekap bulanan
+                            <br>
+                            1 klik jadi Excel.
+                        </small>
+                    </div>
+
+                </div>
+
+                <!-- Strip Absensi -->
+                <div class="strip">
+                    <div class="dot"></div>
+                    <div>
+                        <b id="infoJaga">
+                            Belum ada yang absen hari ini
+                        </b>
+                        <span>
+                            Shift Pagi (08.00 - 15.15) • Depo Kereta Padang
+                        </span>
+                    </div>
+                    <button onclick="bukaModalAbsensi()">
+                        ABSEN SEKARANG
+                    </button>
+                </div>
+
+                <div
+                    id="infoSerahTerima"
+                    style="background:white;border:1px solid #eee;border-radius:12px;padding:12px 14px;font-size:12px;margin-top:10px;display:none"
+                ></div>
+
+                <div class="grid2">
+
+                    <!-- Statistik -->
+                    <div>
+                        <div class="judul">
+                            <b>
+                                Kondisi Alat Bengkel
+                            </b>
+                        </div>
+                        <div class="stat-box">
+
+                            <div class="stat-row">
+                                <span>
+                                    🟢 Tersedia - Siap Dipinjam
+                                </span>
+                                <b id="sAda">
+                                    0
+                                </b>
+                            </div>
+
+                            <div class="stat-row">
+                                <span>
+                                    🟠 Dipinjam - Belum Kembali
+                                </span>
+                                <b id="sPinjam">
+                                    0
+                                </b>
+                            </div>
+
+                            <div class="stat-row">
+                                <span>
+                                    🔴 Rusak - Perlu Perbaikan
+                                </span>
+                                <b id="sRusak">
+                                    0
+                                </b>
+                            </div>
+
+                            <div
+                                class="stat-row"
+                                style="border-top:1px dashed #eee;padding-top:10px;margin-top:10px"
+                            >
+                                <span>
+                                    Total Alat Terdaftar
+                                </span>
+                                <b id="sTotal">
+                                    0 Alat
+                                </b>
+                            </div>
+
+                            <div class="bar-bg">
+                                <div
+                                    id="barAda"
+                                    style="background:#22c55e;width:33%"
+                                ></div>
+                                <div
+                                    id="barPinjam"
+                                    style="background:#ff6b00;width:33%"
+                                ></div>
+                                <div
+                                    id="barRusak"
+                                    style="background:#ef4444;width:33%"
+                                ></div>
+                            </div>
+
+                            <p style="font-size:11px;color:#a8a29e;margin:10px 0 0">
+                                Hijau = Tersedia, Oranye = Dipinjam, Merah = Rusak
+                            </p>
+
+                        </div>
+                    </div>
+
+                    <!-- Aktivitas -->
+                    <div>
+                        <div class="judul">
+                            <b>
+                                Aktivitas Terakhir
+                            </b>
+                            <span onclick="pindahHalaman('riwayat')">
+                                Lihat Semua ›
+                            </span>
+                        </div>
+                        <div
+                            id="listRiwayatHome"
+                            class="list-box"
+                        >
+                            <p style="text-align:center;color:#a8a29e;font-size:13px">
+                                Belum ada riwayat
+                            </p>
+                        </div>
+                    </div>
+
+                </div>
+
+                <div class="judul">
+                    <b>
+                        Aksi Lainnya
+                    </b>
+                </div>
+
+                <div class="chip-scroll">
+                    <button
+                        class="chip"
+                        onclick="exportSemuaAlat()"
+                    >
+                        📥 Download Daftar Alat
+                    </button>
+                    <button
+                        class="chip"
+                        onclick="exportRiwayat()"
+                    >
+                        📜 Download Riwayat
+                    </button>
+                </div>
+
+                <p style="text-align:center;font-size:11px;color:#a8a29e;margin-top:18px">
+                    TOOL JOS Developed by Mas Ade
+                </p>
+
+            </div>
+
+            <!-- ========== PAGE ALAT ========== -->
+            <div id="page-alat" class="page">
+
+                <div
+                    class="judul"
+                    style="margin-top:0"
+                >
+                    <b>
+                        Daftar Alat
+                    </b>
+                </div>
+
+                <div
+                    class="chip-scroll"
+                    style="margin-bottom:12px"
+                >
+                    <button
+                        class="chip active"
+                        onclick="setFilter('all', this)"
+                    >
+                        Semua
+                    </button>
+                    <button
+                        class="chip"
+                        onclick="setFilter('ada', this)"
+                    >
+                        Tersedia
+                    </button>
+                    <button
+                        class="chip"
+                        onclick="setFilter('pinjam', this)"
+                    >
+                        Dipinjam
+                    </button>
+                    <button
+                        class="chip"
+                        onclick="setFilter('rusak', this)"
+                    >
+                        Rusak
+                    </button>
+                </div>
+
+                <div id="listAlat">
+                    <p style="text-align:center;color:#a8a29e">
+                        Memuat data...
+                    </p>
+                </div><p style="text-align:center;font-size:11px;color:#a8a29e;margin-top:18px">
+                    TOOL JOS Developed by Mas Ade
+                </p>
+
+            </div>
+
+            <!-- ========== PAGE RIWAYAT ========== -->
+            <div id="page-riwayat" class="page">
+
+                <div
+                    class="judul"
+                    style="margin-top:0"
+                >
+                    <b>
+                        Riwayat Peminjaman
+                    </b>
+                    <span onclick="exportRiwayat()">
+                        Download ›
+                    </span>
+                </div>
+
+                <div
+                    id="listRiwayatFull"
+                    class="list-box"
+                >
+                    <p style="text-align:center;color:#a8a29e;font-size:13px">
+                        Belum ada riwayat
+                    </p>
+                </div><p style="text-align:center;font-size:11px;color:#a8a29e;margin-top:18px">
+                    TOOL JOS Developed by Mas Ade
+                </p>
+
+            </div>
+
+            <!-- ========== PAGE MENU ========== -->
+            <div id="page-menu" class="page">
+
+                <div
+                    class="judul"
+                    style="margin-top:0"
+                >
+                    <b>
+                        Menu & Laporan
+                    </b>
+                </div>
+
+                <div class="menu-big">
+                    <h4>
+                        📥 Daftar Semua Alat
+                    </h4>
+                    <p>
+                        Download daftar lengkap alat + status + peminjam.
+                    </p>
+                    <button
+                        style="background:#131313"
+                        onclick="exportSemuaAlat()"
+                    >
+                        Download Excel
+                    </button>
+                </div>
+
+                <div class="menu-big">
+                    <h4>
+                        📊 Laporan Bulanan
+                    </h4>
+                    <p>
+                        Ringkasan alat + absensi + riwayat sebulan.
+                    </p>
+                    <button
+                        style="background:#ff6b00"
+                        onclick="exportLaporan()"
+                    >
+                        Download Laporan Bulanan
+                    </button>
+                </div>
+
+                <div class="menu-big">
+                    <h4>
+                        📋 Absensi Toolman
+                    </h4>
+                    <p>
+                        Rekap absensi jaga alat.
+                    </p>
+                    <button
+                        style="background:#44403c"
+                        onclick="exportExcel()"
+                    >
+                        Download Excel Absensi
+                    </button>
+                </div>
+
+                <div class="menu-big">
+                    <h4>
+                        📜 Riwayat Peminjaman
+                    </h4>
+                    <p>
+                        Download semua riwayat pinjam, kembali, rusak.
+                    </p>
+                    <button
+                        style="background:#131313"
+                        onclick="exportRiwayat()"
+                    >
+                        Download Excel Riwayat
+                    </button>
+                </div>
+
+                <div class="menu-big">
+                    <h4>
+                        🔄 Serah Terima Shift
+                    </h4>
+                    <p>
+                        Buat & lihat pesan serah terima antar shift.
+                    </p>
+                    <button
+                        style="background:#ff6b00"
+                        onclick="bukaModalSerahTerima()"
+                    >
+                        Buat Serah Terima
+                    </button>
+                    <div
+                        id="listSerahTerima"
+                        style="margin-top:10px;font-size:13px"
+                    ></div>
+                </div>
+
+                <div class="menu-big">
+                    <h4>
+                        👤 Profil
+                    </h4>
+                    <p id="profilText">
+                        Toolman • Depo Kereta Padang • Shift Pagi
+                    </p>
+                    <p style="font-size:11px;color:#a8a29e">
+                        Nama tampilan diambil otomatis dari absensi terakhir.
+                    </p>
+                </div><p style="text-align:center;font-size:11px;color:#a8a29e;margin-top:18px">
+                    TOOL JOS Developed by Mas Ade
+                </p>
+
+            </div>
+
+        </div>
+    </div>
+
+    <!-- Tombol Tambah Alat -->
+    <button
+        class="fab"
+        id="fabTambah"
+        onclick="bukaModal()"
+    >
+        ＋
+    </button>
+
+    <!-- ================= BOTTOM NAV ================= -->
+    <div class="bottom">
+        <div class="bottom-inner">
+
+            <button
+                class="active"
+                onclick="pindahHalaman('home', this)"
+            >
+                <span>
+                    🏠
+                </span>
+                Beranda
+            </button>
+
+            <button
+                onclick="pindahHalaman('alat', this)"
+            >
+                <span>
+                    🧰
+                </span>
+                Alat
+            </button>
+
+            <button
+                onclick="pindahHalaman('riwayat', this)"
+            >
+                <span>
+                    📜
+                </span>
+                Riwayat
+            </button>
+
+            <button
+                onclick="pindahHalaman('menu', this)"
+            >
+                <span>
+                    👤
+                </span>
+                Menu
+            </button>
+
+        </div>
+    </div>
+
+    <!-- ================= MODAL TAMBAH ALAT ================= -->
+    <div
+        class="modal"
+        id="modalTambah"
+    >
+        <div class="modal-box">
+            <h3>
+                Tambah Alat Baru
+            </h3>
+            <input
+                id="namaAlat"
+                placeholder="Nama Alat"
+            >
+            <input
+                id="lokasiAlat"
+                placeholder="Lokasi Rak / Kode"
+            >
+            <img
+                id="fotoPreview"
+                class="foto-preview"
+            >
+            <label
+                class="foto-label"
+                for="fotoFile"
+            >
+                📷 Pilih Foto dari Galeri
+            </label>
+            <input
+                type="file"
+                id="fotoFile"
+                accept="image/*"
+                style="display:none"
+                onchange="handleFoto(event)"
+            >
+            <div class="modal-actions">
+                <button
+                    style="background:#f5f5f4"
+                    onclick="tutupModal()"
+                >
+                    Batal
+                </button>
+                <button
+                    style="background:#ff6b00;color:white"
+                    onclick="simpanAlat()"
+                >
+                    Simpan
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <input
+        type="file"
+        id="fotoGanti"
+        accept="image/*"
+        style="display:none"
+        onchange="handleGantiFoto(event)"
+    >
+
+    <!-- ================= MODAL ABSENSI ================= -->
+    <div
+        class="modal"
+        id="modalAbsensi"
+    >
+        <div class="modal-box">
+            <h3>
+                Presensi Toolman
+            </h3>
+            <p style="font-size:12px;color:#78716c;margin:-8px 0 12px">
+                Shift Pagi • Senin - Sabtu • Minggu Libur
+            </p>
+            <input
+                id="namaToolman"
+                placeholder="Nama Toolman"
+            >
+            <select id="shiftToolman">
+                <option>
+                    Shift Pagi (08.00 - 15.15)
+                </option>
+            </select>
+            <input
+                id="catatanJaga"
+                placeholder="Catatan"
+            >
+            <div
+                id="listAbsensi"
+                style="max-height:140px;overflow:auto;margin-bottom:10px;font-size:13px"
+            ></div>
+            <button
+                onclick="exportExcel()"
+                style="width:100%;padding:11px;border:none;border-radius:10px;background:#16a34a;color:white;font-weight:700;margin-bottom:10px"
+            >
+                Download Excel Absensi
+            </button>
+            <div class="modal-actions">
+                <button
+                    style="background:#f5f5f4"
+                    onclick="tutupModalAbsensi()"
+                >
+                    Tutup
+                </button>
+                <button
+                    style="background:#ff6b00;color:white"
+                    onclick="simpanAbsensi()"
+                >
+                    Simpan Absensi
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ================= MODAL QR ================= -->
+    <div
+        class="modal"
+        id="modalQR"
+    >
+        <div
+            class="modal-box"
+            style="text-align:center"
+        >
+            <h3 id="qrJudul">
+                QR Alat
+            </h3>
+            <img
+                id="qrImg"
+                style="width:200px;height:200px;margin:10px auto;display:block"
+            >
+            <p
+                id="qrText"
+                style="font-size:12px;color:#78716c"
+            ></p>
+            <div
+                class="modal-actions"
+                style="justify-content:center"
+            >
+                <button
+                    style="background:#f5f5f4"
+                    onclick="tutupQR()"
+                >
+                    Tutup
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ================= MODAL SERAH TERIMA ================= -->
+    <div
+        class="modal"
+        id="modalSerahTerima"
+    >
+        <div class="modal-box">
+            <h3>
+                Serah Terima Shift
+            </h3>
+            <input
+                id="stDari"
+                placeholder="Dari"
+            >
+            <input
+                id="stKe"
+                placeholder="Kepada"
+            >
+            <textarea
+                id="stIsi"
+                rows="4"
+                placeholder="Isi serah terima..."
+            ></textarea>
+            <div
+                id="listSerahTerimaModal"
+                style="max-height:140px;overflow:auto;margin-bottom:10px;font-size:13px"
+            ></div>
+            <div class="modal-actions">
+                <button
+                    style="background:#f5f5f4"
+                    onclick="tutupModalSerahTerima()"
+                >
+                    Tutup
+                </button>
+                <button
+                    style="background:#ff6b00;color:white"
+                    onclick="simpanSerahTerima()"
+                >
+                    Simpan
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ================= MODAL SCAN ================= -->
+    <div
+        class="modal"
+        id="modalScan"
+    >
+        <div
+            class="modal-box"
+            style="text-align:center"
+        >
+            <h3>
+                QR Alat
+            </h3>
+            <p style="font-size:13px;color:#78716c">
+                Pilih alat untuk melihat QR-nya,
+                lalu print & tempel di rak.
+            </p>
+            <div
+                id="listScan"
+                style="text-align:left;max-height:300px;overflow:auto"
+            ></div>
+            <div
+                class="modal-actions"
+                style="justify-content:center"
+            >
+                <button
+                    style="background:#f5f5f4"
+                    onclick="tutupScan()"
+                >
+                    Tutup
+                </button>
+            </div>
+        </div>
+    </div>
+
+<script type="module">
+
+    // ====================================================
+    // IMPORT FIREBASE
+    // ====================================================
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+
+    import {
+        getFirestore,
+        collection,
+        addDoc,
+        getDocs,
+        updateDoc,
+        deleteDoc,
+        doc,
+        onSnapshot,
+        query,
+        orderBy,
+        serverTimestamp
+    } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+    // ====================================================
+    // KONFIGURASI FIREBASE - TOOL JOS
+    // ====================================================
+    const firebaseConfig =
+    {
+        apiKey: "AIzaSyDudNf5VdCRFspG5hQg3n6Ji00Z8b0f_f4",
+        authDomain: "tool-joss.firebaseapp.com",
+        projectId: "tool-joss",
+        storageBucket: "tool-joss.firebasestorage.app",
+        messagingSenderId: "303811441923",
+        appId: "1:303811441923:web:b89f9ed7722104e1c56536"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const db = getFirestore(app);
+
+    // ====================================================
+    // REFERENSI KOLEKSI
+    // ====================================================
+    const colRef = collection(db, "tools");
+    const absensiRef = collection(db, "absensi");
+    const riwayatRef = collection(db, "riwayat");
+    const serahRef = collection(db, "serahterima");
+
+    // ====================================================
+    // VARIABEL GLOBAL
+    // ====================================================
+    let tools = [];
+    let riwayatList = [];
+    let currentFilter = 'all';
+    let fotoTemp = "";
+    let gantiId = null;
+
+    // ====================================================
+    // PINDAH HALAMAN + GERAKAN SWIPE
+    // ====================================================
+    window.pindahHalaman = (page, btn) =>
+    {
+        const aktif = document.querySelector('.page.active');
+
+        if (aktif)
+        {
+            aktif.classList.add('keluar');
+
+            setTimeout(() =>
+            {
+                aktif.classList.remove('keluar');
+            }, 300);
+        }
+
+        document
+            .querySelectorAll('.page')
+            .forEach(p => p.classList.remove('active'));
+
+        // Trik biar animasi keulang tiap pindah
+        void document.body.offsetWidth;
+
+        document
+            .getElementById('page-' + page)
+            .classList.add('active');
+
+        document
+            .querySelectorAll('.bottom button')
+            .forEach(b => b.classList.remove('active'));
+
+        if (btn)
+        {
+            btn.classList.remove('active');
+            void btn.offsetWidth;
+            btn.classList.add('active');
+        }
+
+        document.getElementById('fabTambah').style.display =
+            page === 'alat' ? 'block' : 'none';
+
+        window.scrollTo(
+            {
+                top: 0,
+                behavior: 'smooth'
+            }
+        );
+    };
+
+    // ====================================================
+    // CARI DARI HEADER
+    // ====================================================
+    window.cariDariHeader = () =>
+    {
+        pindahHalaman('alat');
+        render();
+    };
+
+    // ====================================================
+    // FILTER ALAT
+    // ====================================================
+    window.setFilter = (s, btn) =>
+    {
+        currentFilter = s;
+
+        document
+            .querySelectorAll('.chip')
+            .forEach(b => b.classList.remove('active'));
+
+        btn.classList.add('active');
+        render();
+    };
+
+    // ====================================================
+    // MODAL TAMBAH ALAT
+    // ====================================================
+    window.bukaModal = () =>
+    {
+        document
+            .getElementById('modalTambah')
+            .classList.add('open');
+    };
+
+    window.tutupModal = () =>
+    {
+        document
+            .getElementById('modalTambah')
+            .classList.remove('open');
+
+        fotoTemp = "";
+
+        document
+            .getElementById('fotoPreview')
+            .style.display = 'none';
+    };
+
+    // ====================================================
+    // HANDLE FOTO
+    // ====================================================
+    window.handleFoto = (e) =>
+    {
+        const f = e.target.files[0];
+        if (!f) return;
+
+        kompresGambar(f, url =>
+        {
+            fotoTemp = url;
+
+            const p = document.getElementById('fotoPreview');
+            p.src = url;
+            p.style.display = 'block';
+        });
+    };
+
+    window.handleGantiFoto = (e) =>
+    {
+        const f = e.target.files[0];
+        if (!f || !gantiId) return;
+
+        kompresGambar(f, async url =>
+        {
+            await updateDoc(
+                doc(db, "tools", gantiId),
+                { foto: url }
+            );
+        });
+    };
+
+    window.pilihGantiFoto = (id) =>
+    {
+        gantiId = id;
+        document.getElementById('fotoGanti').click();
+    };
+
+    // ====================================================
+    // CATAT RIWAYAT
+    // ====================================================
+    async function catatRiwayat(nama, aksi, peminjam)
+    {
+        await addDoc(riwayatRef,
+            {
+                namaAlat: nama,
+                aksi: aksi,
+                peminjam: peminjam || '',
+                tanggal: new Date().toLocaleDateString('id-ID'),
+                jam: new Date().toLocaleTimeString(
+                    'id-ID',
+                    {
+                        hour: '2-digit',
+                        minute: '2-digit'
+                    }
+                ),
+                createdAt: serverTimestamp()
+            }
+        );
+    }
+
+    // ====================================================
+    // HITUNG HARI PINJAM
+    // ====================================================
+    function hitungHari(pinjamAt)
+    {
+        if (!pinjamAt) return 0;
+
+        let d = pinjamAt.toDate
+            ? pinjamAt.toDate()
+            : new Date(pinjamAt);
+
+        return Math.floor(
+            (new Date() - d) / (1000 * 60 * 60 * 24)
+        );
+    }
+
+    // ====================================================
+    // SIMPAN ALAT BARU
+    // ====================================================
+    window.simpanAlat = async () =>
+    {
+        const nama = document
+            .getElementById('namaAlat')
+            .value.trim();
+
+        const lokasi = document
+            .getElementById('lokasiAlat')
+            .value.trim() || 'Gudang Utama';
+
+        if (!nama)
+        {
+            return alert('Nama alat wajib diisi');
+        }
+
+        await addDoc(colRef,
+            {
+                nama: nama,
+                lokasi: lokasi,
+                status: 'ada',
+                peminjam: '',
+                foto: fotoTemp || 'https://placehold.co/200x200?text=Alat',
+                pinjamAt: null,
+                createdAt: serverTimestamp()
+            }
+        );
+
+        await catatRiwayat(
+            nama,
+            'Alat Baru Ditambahkan',
+            ''
+        );
+
+        document.getElementById('namaAlat').value = '';
+        document.getElementById('lokasiAlat').value = '';
+
+        window.tutupModal();
+    };
+
+    // ====================================================
+    // KOMPRES GAMBAR
+    // ====================================================
+    function kompresGambar(file, cb)
+    {
+        const r = new FileReader();
+
+        r.onload = e =>
+        {
+            const img = new Image();
+
+            img.onload = () =>
+            {
+                const c = document.createElement('canvas');
+                const max = 500;
+                let w = img.width;
+                let h = img.height;
+
+                if (w > h && w > max)
+                {
+                    h = h * max / w;
+                    w = max;
+                }
+                else if (h >= w && h > max)
+                {
+                    w = w * max / h;
+                    h = max;
+                }
+
+                c.width = w;
+                c.height = h;
+
+                c
+                    .getContext('2d')
+                    .drawImage(img, 0, 0, w, h);
+
+                cb(c.toDataURL('image/jpeg', 0.7));
+            };
+
+            img.src = e.target.result;
+        };
+
+        r.readAsDataURL(file);
+    }
+
+    // ====================================================
+    // LOAD ALAT DARI FIREBASE
+    // ====================================================
+    onSnapshot(
+        query(colRef, orderBy("createdAt", "desc")),
+        (snap) =>
+        {
+            tools = snap.docs.map(d =>
+                (
+                    {
+                        id: d.id,
+                        ...d.data()
+                    }
+                )
+            );
+
+            if (tools.length === 0 && !window._seeded)
+            {
+                window._seeded = true;
+
+                const contoh =
+                [
+                    {
+                        nama: "Impact Wrench Cordless 18V",
+                        lokasi: "Rak A-01",
+                        status: "ada",
+                        peminjam: "",
+                        foto: "https://placehold.co/200x200?text=Impact"
+                    },
+                    {
+                        nama: "Kunci Ring Pas Set (8-24mm)",
+                        lokasi: "Laci B-03",
+                        status: "pinjam",
+                        peminjam: "Budi (Mekanik 2)",
+                        foto: "https://placehold.co/200x200?text=Kunci"
+                    },
+                    {
+                        nama: "Dongkrak Buaya 3 Ton",
+                        lokasi: "Area Pit 1",
+                        status: "rusak",
+                        peminjam: "Seal bocor",
+                        foto: "https://placehold.co/200x200?text=Dongkrak"
+                    }
+                ];
+
+                contoh.forEach(a =>
+                    addDoc(colRef,
+                        {
+                            ...a,
+                            pinjamAt: serverTimestamp(),
+                            createdAt: serverTimestamp()
+                        }
+                    )
+                );
+            }
+
+            render();
+        }
+    );
+
+    // ====================================================
+    // RENDER UTAMA
+    // ====================================================
+    function render()
+    {
+        const total = tools.length || 1;
+
+        document.getElementById('sTotal').textContent =
+            tools.length + ' Alat';
+
+        document.getElementById('sAda').textContent =
+            tools.filter(t => t.status === 'ada').length;
+
+        document.getElementById('sPinjam').textContent =
+            tools.filter(t => t.status === 'pinjam').length;
+
+        document.getElementById('sRusak').textContent =
+            tools.filter(t => t.status === 'rusak').length;
+
+        document.getElementById('angkaPinjam').textContent =
+            tools.filter(t => t.status === 'pinjam').length + ' Dipinjam';
+
+        document.getElementById('barAda').style.width =
+            (tools.filter(t => t.status === 'ada').length / total * 100) + '%';
+
+        document.getElementById('barPinjam').style.width =
+            (tools.filter(t => t.status === 'pinjam').length / total * 100) + '%';
+
+        document.getElementById('barRusak').style.width =
+            (tools.filter(t => t.status === 'rusak').length / total * 100) + '%';
+
+        const terlambat = tools.filter(t =>
+            t.status === 'pinjam' && hitungHari(t.pinjamAt) >= 3
+        );
+
+        const warn = document.getElementById('warnBox');
+
+        if (terlambat.length > 0)
+        {
+            warn.style.display = 'block';
+
+            warn.innerHTML = '⏰ <b>Pengingat:</b> ' +
+                terlambat.map(t =>
+                    t.nama + ' dipinjam ' + t.peminjam +
+                    ' sudah ' + hitungHari(t.pinjamAt) + ' hari'
+                ).join(' • ');
+
+            document.getElementById('notifDot').textContent =
+                terlambat.length;
+        }
+        else
+        {
+            warn.style.display = 'none';
+            document.getElementById('notifDot').textContent = '0';
+        }
+
+        const q = document
+            .getElementById('searchInput')
+            .value.toLowerCase();
+
+        const filtered = tools.filter(t =>
+        {
+            const ok = currentFilter === 'all' ||
+                t.status === currentFilter;
+
+            return ok && (
+                (t.nama || '').toLowerCase().includes(q) ||
+                (t.lokasi || '').toLowerCase().includes(q) ||
+                (t.peminjam || '').toLowerCase().includes(q)
+            );
+        });
+
+        const listEl = document.getElementById('listAlat');
+
+        if (filtered.length === 0)
+        {
+            listEl.innerHTML =
+                '<p style="text-align:center;color:#a8a29e;margin-top:30px">Belum ada alat</p>';
+            return;
+        }
+
+        listEl.innerHTML = filtered.map(t =>
+        {
+            let badge = '<span class="status st-ada">TERSEDIA</span>';
+
+            if (t.status === 'pinjam')
+            {
+                badge = '<span class="status st-pinjam">DIPINJAM: ' +
+                    t.peminjam + '</span>';
+            }
+
+            if (t.status === 'rusak')
+            {
+                badge = '<span class="status st-rusak">RUSAK: ' +
+                    (t.peminjam || '') + '</span>';
+            }
+
+            let extra = '';
+
+            if (t.status === 'pinjam')
+            {
+                const h = hitungHari(t.pinjamAt);
+
+                extra = h >= 3
+                    ? '<div style="color:#dc2626;font-size:11px;font-weight:700">⚠️ Sudah ' + h + ' hari belum kembali!</div>'
+                    : '<div style="color:#78716c;font-size:11px">Dipinjam ' + h + ' hari lalu</div>';
+            }
+
+            let btns = '';
+
+            if (t.status === 'ada')
+            {
+                btns = '<button style="background:#ff6b00;color:white" onclick="pinjamAlat(\'' + t.id + '\')">Pinjam</button>' +
+                    '<button style="background:#fee2e2;color:#991b1b" onclick="tandairusak(\'' + t.id + '\')">Rusak</button>';
+            }
+            else if (t.status === 'pinjam')
+            {
+                btns = '<button style="background:#16a34a;color:white" onclick="kembalikanAlat(\'' + t.id + '\')">Kembalikan</button>';
+            }
+            else
+            {
+                btns = '<button style="background:#131313;color:white" onclick="selesaiPerbaikan(\'' + t.id + '\')">Selesai Perbaikan</button>';
+            }
+
+            btns += '<button style="background:#fee2e2;color:#dc2626" onclick="hapusAlat(\'' + t.id + '\')">Hapus</button>' +
+                '<button style="background:#fff7ed;color:#c2410c" onclick="pilihGantiFoto(\'' + t.id + '\')">📷 Foto</button>';
+
+            return '<div class="card"><img src="' + t.foto + '"><div class="info"><b>' + t.nama + '</b><small>' + t.lokasi + '</small><br>' + badge + extra + '<div class="btns">' + btns + '</div></div></div>';
+        }
+        ).join('');
+    }
+
+    window.render = render;
+
+    // ====================================================
+    // AKSI ALAT - PINJAM
+    // ====================================================
+    window.pinjamAlat = async (id) =>
+    {
+        const n = prompt("Nama peminjam:");
+        if (!n) return;
+
+        const t = tools.find(x => x.id === id);
+
+        await updateDoc(
+            doc(db, "tools", id),
+            {
+                status: 'pinjam',
+                peminjam: n,
+                pinjamAt: serverTimestamp()
+            }
+        );
+
+        await catatRiwayat(
+            t ? t.nama : 'Alat',
+            'Dipinjam',
+            n
+        );
+    };
+
+    // ====================================================
+    // AKSI ALAT - KEMBALIKAN
+    // ====================================================
+    window.kembalikanAlat = async (id) =>
+    {
+        if (!confirm("Yakin sudah dikembalikan?")) return;
+
+        const t = tools.find(x => x.id === id);
+
+        await updateDoc(
+            doc(db, "tools", id),
+            {
+                status: 'ada',
+                peminjam: '',
+                pinjamAt: null
+            }
+        );
+
+        await catatRiwayat(
+            t ? t.nama : 'Alat',
+            'Dikembalikan',
+            t ? t.peminjam : ''
+        );
+    };
+
+    // ====================================================
+    // AKSI ALAT - RUSAK
+    // ====================================================
+    window.tandairusak = async (id) =>
+    {
+        const k = prompt("Keterangan kerusakan:");
+        if (k === null) return;
+
+        const t = tools.find(x => x.id === id);
+
+        await updateDoc(
+            doc(db, "tools", id),
+            {
+                status: 'rusak',
+                peminjam: k || 'Perlu perbaikan'
+            }
+        );
+
+        await catatRiwayat(
+            t ? t.nama : 'Alat',
+            'Rusak',
+            k || ''
+        );
+    };
+
+    // ====================================================
+    // AKSI ALAT - SELESAI PERBAIKAN
+    // ====================================================
+    window.selesaiPerbaikan = async (id) =>
+    {
+        if (!confirm("Perbaikan selesai?")) return;
+
+        const t = tools.find(x => x.id === id);
+
+        await updateDoc(
+            doc(db, "tools", id),
+            {
+                status: 'ada',
+                peminjam: '',
+                pinjamAt: null
+            }
+        );
+
+        await catatRiwayat(
+            t ? t.nama : 'Alat',
+            'Selesai Perbaikan',
+            ''
+        );
+    };
+
+    // ====================================================
+    // AKSI ALAT - HAPUS
+    // ====================================================
+    window.hapusAlat = async (id) =>
+    {
+        if (!confirm("Yakin hapus?")) return;
+
+        const t = tools.find(x => x.id === id);
+
+        await deleteDoc(
+            doc(db, "tools", id)
+        );
+
+        if (t)
+        {
+            await catatRiwayat(
+                t.nama,
+                'Dihapus',
+                ''
+            );
+        }
+    };
+
+    // ====================================================
+    // ABSENSI - BUKA / TUTUP
+    // ====================================================
+    window.bukaModalAbsensi = () =>
+        document.getElementById('modalAbsensi').classList.add('open');
+
+    window.tutupModalAbsensi = () =>
+        document.getElementById('modalAbsensi').classList.remove('open');
+
+    // ====================================================
+    // ABSENSI - SIMPAN
+    // ====================================================
+    window.simpanAbsensi = async () =>
+    {
+        if (new Date().getDay() === 0)
+        {
+            return alert('Minggu libur');
+        }
+
+        const nama = document
+            .getElementById('namaToolman')
+            .value.trim();
+
+        if (!nama)
+        {
+            return alert('Nama wajib diisi');
+        }
+
+        await addDoc(absensiRef,
+            {
+                nama: nama,
+                shift: document.getElementById('shiftToolman').value,
+                catatan: document
+                    .getElementById('catatanJaga')
+                    .value.trim(),
+                tanggal: new Date().toLocaleDateString('id-ID'),
+                jam: new Date().toLocaleTimeString(
+                    'id-ID',
+                    {
+                        hour: '2-digit',
+                        minute: '2-digit'
+                    }
+                ),
+                createdAt: serverTimestamp()
+            }
+        );
+
+        localStorage.setItem('namaToolman', nama);
+        updateNama(nama);
+
+        document.getElementById('namaToolman').value = '';
+        document.getElementById('catatanJaga').value = '';
+
+        alert('Absensi berhasil!');
+    };
+
+    // ====================================================
+    // UPDATE NAMA
+    // ====================================================
+    function updateNama(nama)
+    {
+        document.getElementById('namaHeader').textContent =
+            'Halo, ' + nama + ' • Shift Pagi';
+
+        document.getElementById('profilText').textContent =
+            nama + ' • Depo Kereta Padang • Shift Pagi';
+
+        document.getElementById('presensiSub').textContent =
+            nama;
+    }
+
+    if (localStorage.getItem('namaToolman'))
+    {
+        updateNama(localStorage.getItem('namaToolman'));
+    }
+
+    // ====================================================
+    // EXPORT ABSENSI
+    // ====================================================
+    window.exportExcel = async () =>
+    {
+        const snap = await getDocs(
+            query(absensiRef, orderBy("createdAt", "desc"))
+        );
+
+        let csv = "Tanggal,Jam,Nama,Shift,Catatan\n";
+
+        snap.forEach(d =>
+        {
+            const a = d.data();
+
+            csv += `"${a.tanggal || ''}","${a.jam || ''}","${a.nama || ''}","${a.shift || ''}","${(a.catatan || '').replace(/"/g, '')}"\n`;
+        });
+
+        const b = new Blob(
+            ["\ufeff" + csv],
+            { type: 'text/csv' }
+        );
+
+        const u = URL.createObjectURL(b);
+        const l = document.createElement('a');
+        l.href = u;
+        l.download = 'Absensi-Toolman-JOS.csv';
+        l.click();
+    };
+
+    // ====================================================
+    // LISTENER ABSENSI
+    // ====================================================
+    onSnapshot(
+        query(absensiRef, orderBy("createdAt", "desc")),
+        (snap) =>
+        {
+            const hariIni = new Date().toLocaleDateString('id-ID');
+
+            const list = snap.docs
+                .map(d => d.data())
+                .filter(a => a.tanggal === hariIni);
+
+            document.getElementById('infoJaga').innerHTML =
+                list.length > 0
+                    ? '🟢 Sedang Jaga: <b>' + list[0].nama + '</b> • ' +
+                    list[0].shift + ' • ' + list[0].jam
+                    : 'Belum ada yang absen hari ini';
+
+            const el = document.getElementById('listAbsensi');
+
+            if (el)
+            {
+                el.innerHTML = snap.docs.slice(0, 5).map(d =>
+                {
+                    const a = d.data();
+
+                    return '<div style="padding:8px;border-bottom:1px solid #f1f5f9">👷 <b>' +
+                        a.nama + '</b> - ' + a.shift +
+                        '<br><small>' + a.tanggal + ' • ' + a.jam + '</small></div>';
+                }
+                ).join('') || 'Belum ada absensi';
+            }
+        }
+    );
+
+    // ====================================================
+    // BUAT ITEM RIWAYAT
+    // ====================================================
+    function buatItem(a)
+    {
+        let icon = '🧰';
+
+        if (a.aksi === 'Dipinjam') icon = '📤';
+        if (a.aksi === 'Dikembalikan') icon = '✅';
+        if (a.aksi === 'Rusak') icon = '⚠️';
+
+        return '<div style="padding:9px 2px;border-bottom:1px solid #f1f5f9;font-size:13px">' +
+            icon + ' <b>' + a.namaAlat + '</b> - ' + a.aksi +
+            '<br><span style="color:#a8a29e;font-size:11px">' +
+            a.tanggal + ' • ' + a.jam + ' • ' + (a.peminjam || '-') +
+            '</span></div>';
+    }
+
+    // ====================================================
+    // LISTENER RIWAYAT
+    // ====================================================
+    onSnapshot(
+        query(riwayatRef, orderBy("createdAt", "desc")),
+        (snap) =>
+        {
+            riwayatList = snap.docs.map(d => d.data());
+
+            document.getElementById('listRiwayatHome').innerHTML =
+                riwayatList.length
+                    ? riwayatList.slice(0, 5).map(buatItem).join('')
+                    : '<p style="text-align:center;color:#a8a29e">Belum ada riwayat</p>';
+
+            document.getElementById('listRiwayatFull').innerHTML =
+                riwayatList.length
+                    ? riwayatList.slice(0, 100).map(buatItem).join('')
+                    : '<p style="text-align:center;color:#a8a29e">Belum ada riwayat</p>';
+        }
+    );
+
+    // ====================================================
+    // EXPORT RIWAYAT
+    // ====================================================
+    window.exportRiwayat = async () =>
+    {
+        const snap = await getDocs(
+            query(riwayatRef, orderBy("createdAt", "desc"))
+        );
+
+        let csv = "Tanggal,Jam,Nama Alat,Aksi,Peminjam\n";
+
+        snap.forEach(d =>
+        {
+            const a = d.data();
+
+            csv += `"${a.tanggal || ''}","${a.jam || ''}","${a.namaAlat || ''}","${a.aksi || ''}","${(a.peminjam || '').replace(/"/g, '')}"\n`;
+        });
+
+        const b = new Blob(
+            ["\ufeff" + csv],
+            { type: 'text/csv' }
+        );
+
+        const u = URL.createObjectURL(b);
+        const l = document.createElement('a');
+        l.href = u;
+        l.download = 'Riwayat-JOS.csv';
+        l.click();
+    };
+
+    // ====================================================
+    // QR - TAMPILKAN
+    // ====================================================
+    window.tampilQR = (id) =>
+    {
+        const t = tools.find(x => x.id === id);
+        if (!t) return;
+
+        document.getElementById('qrJudul').textContent =
+            'QR - ' + t.nama;
+
+        document.getElementById('qrText').textContent =
+            t.nama + ' • ' + t.lokasi;
+
+        document.getElementById('qrImg').src =
+            'https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=' +
+            encodeURIComponent(
+                'TOOL JOS - ' + t.nama + ' | ' + t.lokasi + ' | ' + t.status
+            );
+
+        document
+            .getElementById('modalQR')
+            .classList.add('open');
+    };
+
+    window.tutupQR = () =>
+        document.getElementById('modalQR').classList.remove('open');
+
+    // ====================================================
+    // QR - BUKA SCAN
+    // ====================================================
+    window.bukaScanQR = () =>
+    {
+        document.getElementById('listScan').innerHTML =
+            tools.map(t =>
+                '<div style="padding:10px;border-bottom:1px solid #f1f5f9;display:flex;justify-content:space-between;align-items:center"><span><b>' +
+                t.nama + '</b><br><small>' + t.lokasi + ' • ' + t.status +
+                '</small></span><button onclick="tampilQR(\'' + t.id + '\')" style="padding:8px 14px;border:none;border-radius:10px;background:#ff6b00;color:white;font-weight:700">Lihat QR</button></div>'
+            ).join('') || 'Belum ada alat';
+
+        document
+            .getElementById('modalScan')
+            .classList.add('open');
+    };
+
+    window.tutupScan = () =>
+        document.getElementById('modalScan').classList.remove('open');
+
+    // ====================================================
+    // EXPORT SEMUA ALAT
+    // ====================================================
+    window.exportSemuaAlat = async () =>
+    {
+        const snap = await getDocs(
+            query(colRef, orderBy("createdAt", "desc"))
+        );
+
+        let csv = "DAFTAR ALAT - TOOL JOS - " +
+            new Date().toLocaleDateString('id-ID') +
+            "\n\nNo,Nama Alat,Lokasi,Status,Peminjam\n";
+
+        let no = 1;
+
+        snap.forEach(d =>
+        {
+            const a = d.data();
+
+            let s = a.status === 'ada'
+                ? 'Tersedia'
+                : a.status === 'pinjam'
+                    ? 'Dipinjam'
+                    : 'Rusak';
+
+            csv += `"${no++}","${(a.nama || '').replace(/"/g, '')}","${(a.lokasi || '').replace(/"/g, '')}","${s}","${(a.peminjam || '-').replace(/"/g, '')}"\n`;
+        });
+
+        const b = new Blob(
+            ["\ufeff" + csv],
+            { type: 'text/csv' }
+        );
+
+        const u = URL.createObjectURL(b);
+        const l = document.createElement('a');
+        l.href = u;
+        l.download = 'Daftar-Alat-TOOL-JOS.csv';
+        l.click();
+
+        alert('Berhasil di-download!');
+    };
+
+    // ====================================================
+    // EXPORT LAPORAN BULANAN
+    // ====================================================
+    window.exportLaporan = async () =>
+    {
+        const snapA = await getDocs(
+            query(absensiRef, orderBy("createdAt", "desc"))
+        );
+
+        const snapR = await getDocs(
+            query(riwayatRef, orderBy("createdAt", "desc"))
+        );
+
+        let csv = "LAPORAN BULANAN TOOL JOS\n\nRINGKASAN\nTotal," +
+            tools.length + "\nTersedia," +
+            tools.filter(t => t.status === 'ada').length +
+            "\nDipinjam," +
+            tools.filter(t => t.status === 'pinjam').length +
+            "\nRusak," +
+            tools.filter(t => t.status === 'rusak').length +
+            "\n\nABSENSI\nTanggal,Jam,Nama,Shift,Catatan\n";
+
+        snapA.forEach(d =>
+        {
+            const a = d.data();
+
+            csv += `"${a.tanggal || ''}","${a.jam || ''}","${a.nama || ''}","${a.shift || ''}","${(a.catatan || '').replace(/"/g, '')}"\n`;
+        });
+
+        csv += "\nRIWAYAT\nTanggal,Jam,Nama Alat,Aksi,Peminjam\n";
+
+        snapR.forEach(d =>
+        {
+            const a = d.data();
+
+            csv += `"${a.tanggal || ''}","${a.jam || ''}","${a.namaAlat || ''}","${a.aksi || ''}","${(a.peminjam || '').replace(/"/g, '')}"\n`;
+        });
+
+        const b = new Blob(
+            ["\ufeff" + csv],
+            { type: 'text/csv' }
+        );
+
+        const u = URL.createObjectURL(b);
+        const l = document.createElement('a');
+        l.href = u;
+        l.download = 'Laporan-Bulanan-JOS.csv';
+        l.click();
+
+        alert('Laporan berhasil di-download!');
+    };
+
+    // ====================================================
+    // SERAH TERIMA - BUKA / TUTUP
+    // ====================================================
+    window.bukaModalSerahTerima = () =>
+        document.getElementById('modalSerahTerima').classList.add('open');
+
+    window.tutupModalSerahTerima = () =>
+        document.getElementById('modalSerahTerima').classList.remove('open');
+
+    // ====================================================
+    // SERAH TERIMA - SIMPAN
+    // ====================================================
+    window.simpanSerahTerima = async () =>
+    {
+        const dari = document
+            .getElementById('stDari')
+            .value.trim();
+
+        const ke = document
+            .getElementById('stKe')
+            .value.trim();
+
+        const isi = document
+            .getElementById('stIsi')
+            .value.trim();
+
+        if (!dari || !ke || !isi)
+        {
+            return alert('Semua wajib diisi');
+        }
+
+        await addDoc(serahRef,
+            {
+                dari: dari,
+                ke: ke,
+                isi: isi,
+                tanggal: new Date().toLocaleDateString('id-ID'),
+                jam: new Date().toLocaleTimeString(
+                    'id-ID',
+                    {
+                        hour: '2-digit',
+                        minute: '2-digit'
+                    }
+                ),
+                createdAt: serverTimestamp()
+            }
+        );
+
+        document.getElementById('stDari').value = '';
+        document.getElementById('stKe').value = '';
+        document.getElementById('stIsi').value = '';
+
+        alert('Berhasil!');
+        window.tutupModalSerahTerima();
+    };
+
+    // ====================================================
+    // LISTENER SERAH TERIMA
+    // ====================================================
+    onSnapshot(
+        query(serahRef, orderBy("createdAt", "desc")),
+        (snap) =>
+        {
+            const list = snap.docs.map(d => d.data());
+
+            const box = document.getElementById('infoSerahTerima');
+
+            if (list.length)
+            {
+                box.style.display = 'block';
+
+                box.innerHTML =
+                    '🔄 <b>Serah Terima:</b> ' +
+                    list[0].dari + ' → ' + list[0].ke +
+                    ' • ' + list[0].tanggal + ' ' + list[0].jam +
+                    '<br>' + list[0].isi;
+            }
+
+            const el = document.getElementById('listSerahTerima');
+
+            if (el)
+            {
+                el.innerHTML = list.slice(0, 5).map(s =>
+                    '<div style="padding:8px;border-bottom:1px solid #f1f5f9"><b>' +
+                    s.dari + ' → ' + s.ke +
+                    '</b><br><small>' + s.tanggal + ' • ' + s.jam +
+                    '</small><br>' + s.isi + '</div>'
+                ).join('') || 'Belum ada';
+            }
+
+            const el2 = document.getElementById('listSerahTerimaModal');
+
+            if (el2)
+            {
+                el2.innerHTML = list.slice(0, 5).map(s =>
+                    '<div style="padding:8px;border-bottom:1px solid #f1f5f9"><b>' +
+                    s.dari + ' → ' + s.ke +
+                    '</b><br><small>' + s.tanggal + ' • ' + s.jam +
+                    '</small><br>' + s.isi + '</div>'
+                ).join('') || 'Belum ada';
+            }
+        }
+    );
+
+</script>
+</body>
+</html>
